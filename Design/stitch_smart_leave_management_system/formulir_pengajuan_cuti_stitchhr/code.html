@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Formulir Pengajuan Cuti - StitchHR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f3",
+                        "surface-container-low": "#fbf2e8",
+                        "secondary-fixed": "#9eefff",
+                        "inverse-surface": "#343029",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#006572",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "on-primary-container": "#fffdff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#8c4d00",
+                        "inverse-on-surface": "#f8efe5",
+                        "surface-variant": "#eae1d7",
+                        "secondary-fixed-dim": "#4ad8ee",
+                        "primary-fixed": "#ffdad4",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#e1d9cf",
+                        "on-secondary-fixed": "#001f24",
+                        "tertiary-container": "#af6200",
+                        "background": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "secondary": "#006875",
+                        "on-tertiary-container": "#fffdff",
+                        "tertiary-fixed-dim": "#ffb778",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#f0e7dd",
+                        "outline": "#916f69",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "outline-variant": "#e6bdb6",
+                        "tertiary-fixed": "#ffdcc1",
+                        "inverse-primary": "#ffb4a7",
+                        "primary": "#ba1002",
+                        "on-primary-fixed": "#400100",
+                        "primary-container": "#df301c",
+                        "on-primary-fixed-variant": "#920800",
+                        "primary-fixed-dim": "#ffb4a7",
+                        "surface-container-highest": "#eae1d7",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#5ce6fd",
+                        "surface-tint": "#bd1304",
+                        "on-surface": "#1f1b15",
+                        "surface-container": "#f6ece3",
+                        "surface-bright": "#fff8f3",
+                        "on-surface-variant": "#5c403b",
+                        "on-background": "#1f1b15"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "margin": "32px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-shadow { box-shadow: 0px 4px 12px rgba(74, 69, 62, 0.05); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex">
+<!-- SideNavBar (Suppressed for this focused task screen as per Semantic Shell Mandate) -->
+<div class="flex-1 flex flex-col min-h-screen w-full">
+<!-- TopAppBar (Suppressed for this focused task screen as per Semantic Shell Mandate) -->
+<!-- Main Content Canvas -->
+<main class="flex-1 p-lg overflow-y-auto">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="mb-lg flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Pengajuan Cuti Baru</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Lengkapi formulir di bawah ini untuk mengajukan permohonan cuti Anda.</p>
+</div>
+<button class="flex items-center gap-xs px-sm py-base rounded text-secondary border border-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="font-label-md text-label-md">Kembali</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Form -->
+<div class="lg:col-span-8 space-y-md">
+<div class="bg-surface-container-lowest rounded-lg border border-surface-variant p-md custom-shadow">
+<form action="#" class="space-y-gutter" method="POST">
+<!-- Leave Type -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="leave_type">Jenis Cuti</label>
+<select class="mt-1 block w-full rounded border-[#D1C7AF] bg-surface-container-lowest text-on-surface shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 py-sm px-sm font-body-md text-body-md" id="leave_type" name="leave_type">
+<option value="">Pilih Jenis Cuti...</option>
+<option value="annual">Cuti Tahunan</option>
+<option value="sick">Cuti Sakit</option>
+<option value="maternity">Cuti Melahirkan</option>
+<option value="unpaid">Cuti di Luar Tanggungan</option>
+</select>
+</div>
+<!-- Dates -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="start_date">Tanggal Mulai</label>
+<input class="mt-1 block w-full rounded border-[#D1C7AF] bg-surface-container-lowest text-on-surface shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 py-sm px-sm font-body-md text-body-md" id="start_date" name="start_date" type="date"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="end_date">Tanggal Selesai</label>
+<input class="mt-1 block w-full rounded border-[#D1C7AF] bg-surface-container-lowest text-on-surface shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 py-sm px-sm font-body-md text-body-md" id="end_date" name="end_date" type="date"/>
+</div>
+</div>
+<!-- Reason -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs" for="reason">Alasan Cuti</label>
+<textarea class="mt-1 block w-full rounded border-[#D1C7AF] bg-surface-container-lowest text-on-surface shadow-sm focus:border-secondary focus:ring focus:ring-secondary focus:ring-opacity-50 py-sm px-sm font-body-md text-body-md resize-none" id="reason" name="reason" placeholder="Jelaskan alasan pengajuan cuti Anda secara singkat..." rows="4"></textarea>
+</div>
+<!-- Document Upload -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-xs">Dokumen Pendukung (Opsional)</label>
+<div class="mt-1 flex justify-center px-md pt-5 pb-6 border-2 border-[#D1C7AF] border-dashed rounded-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="space-y-1 text-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">upload_file</span>
+<div class="flex text-body-sm text-on-surface-variant justify-center mt-2">
+<label class="relative cursor-pointer rounded-md font-label-md text-label-md text-secondary hover:text-secondary-fixed-dim focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-secondary" for="file-upload">
+<span>Unggah berkas</span>
+<input class="sr-only" id="file-upload" name="file-upload" type="file"/>
+</label>
+<p class="pl-1">atau seret dan lepas</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">PNG, JPG, PDF hingga 10MB</p>
+</div>
+</div>
+</div>
+<!-- Form Actions -->
+<div class="pt-sm flex items-center justify-end gap-sm border-t border-surface-variant mt-md">
+<button class="px-md py-sm rounded border border-secondary text-secondary font-label-md text-label-md hover:bg-secondary/5 transition-colors" type="button">
+                                        Batal
+                                    </button>
+<button class="px-md py-sm rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm" type="submit">
+                                        Ajukan Permohonan
+                                    </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Right Column: Balance Summary -->
+<div class="lg:col-span-4 space-y-md">
+<div class="bg-surface-container-lowest rounded-lg border border-surface-variant p-md custom-shadow sticky top-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">account_balance_wallet</span>
+                                Saldo Cuti Saat Ini
+                            </h2>
+<div class="space-y-sm">
+<div class="p-sm bg-surface-container-low rounded border border-surface-variant flex justify-between items-center">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Cuti Tahunan</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tersedia hingga 31 Des</p>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-primary">12 <span class="font-body-sm text-body-sm text-on-surface-variant">Hari</span></p>
+</div>
+</div>
+<div class="p-sm bg-surface-container-low rounded border border-surface-variant flex justify-between items-center opacity-70">
+<div>
+<p class="font-label-md text-label-md text-on-surface">Cuti Sakit</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Membutuhkan surat dokter</p>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">14 <span class="font-body-sm text-body-sm text-on-surface-variant">Hari</span></p>
+</div>
+</div>
+<div class="mt-md pt-sm border-t border-surface-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic">
+<span class="material-symbols-outlined text-[16px] inline-block align-text-bottom mr-xs">info</span>
+                                        Pengajuan cuti yang melebihi saldo akan dikategorikan sebagai cuti di luar tanggungan (Unpaid Leave).
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

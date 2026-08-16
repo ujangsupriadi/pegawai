@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Persetujuan Manajer - StitchHR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f3",
+                        "surface-container-low": "#fbf2e8",
+                        "secondary-fixed": "#9eefff",
+                        "inverse-surface": "#343029",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#006572",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "on-primary-container": "#fffdff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#8c4d00",
+                        "inverse-on-surface": "#f8efe5",
+                        "surface-variant": "#eae1d7",
+                        "secondary-fixed-dim": "#4ad8ee",
+                        "primary-fixed": "#ffdad4",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#e1d9cf",
+                        "on-secondary-fixed": "#001f24",
+                        "tertiary-container": "#af6200",
+                        "background": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "secondary": "#006875",
+                        "on-tertiary-container": "#fffdff",
+                        "tertiary-fixed-dim": "#ffb778",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#f0e7dd",
+                        "outline": "#916f69",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "outline-variant": "#e6bdb6",
+                        "tertiary-fixed": "#ffdcc1",
+                        "inverse-primary": "#ffb4a7",
+                        "primary": "#ba1002",
+                        "on-primary-fixed": "#400100",
+                        "primary-container": "#df301c",
+                        "on-primary-fixed-variant": "#920800",
+                        "primary-fixed-dim": "#ffb4a7",
+                        "surface-container-highest": "#eae1d7",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#5ce6fd",
+                        "surface-tint": "#bd1304",
+                        "on-surface": "#1f1b15",
+                        "surface-container": "#f6ece3",
+                        "surface-bright": "#fff8f3",
+                        "on-surface-variant": "#5c403b",
+                        "on-background": "#1f1b15"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "margin": "32px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface h-screen w-64 fixed left-0 top-0 bg-surface-container-low dark:bg-surface-container-highest shadow-sm hidden md:flex flex-col p-md space-y-base z-50">
+<div class="mb-lg px-md">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StitchHR</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Leave Management</p>
+</div>
+<div class="flex-1 space-y-sm">
+<a class="flex items-center gap-md bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg px-md py-sm font-bold scale 0.98x transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-label-md font-label-md">Team Overview</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+<span class="text-label-md font-label-md">Leave Requests</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="text-label-md font-label-md">User Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Policy Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary py-sm px-md rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-colors shadow-sm">
+                Request Leave
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-64 w-full min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-lg w-full">
+<div class="flex items-center gap-md">
+<div class="md:hidden">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StitchHR</h1>
+</div>
+<!-- Search on left -->
+<div class="hidden md:flex relative text-on-surface-variant">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary text-body-sm font-body-sm w-64" placeholder="Cari..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant">
+<button class="hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 relative p-xs">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 p-xs hidden sm:block">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-6 w-px bg-outline-variant mx-xs hidden sm:block"></div>
+<button class="flex items-center gap-xs px-sm py-xs border border-secondary text-secondary rounded-full hover:bg-secondary-container hover:text-on-secondary-container transition-colors text-label-sm font-label-sm">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span class="hidden sm:inline">Role Switcher</span>
+</button>
+<img alt="Administrator Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant ml-xs" data-alt="A professional headshot of an HR administrator, a confident woman in her 30s with warm lighting. She wears a neat corporate blazer. The background is a softly blurred modern office environment with a cream and subtle red color palette, conveying a friendly yet authoritative corporate identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi-dmHy6IMfxJ5bpmniX7yH-siOO_TgRQGQatWNvz3SvNhd4f-k6S7oZdzUDCAyUImTcKXksqUXZOyMoa3FT3o0pabneZdRBHBRIrIkdUrrgXrBpDOUEJwpIhQhKo1AdexQ4PP6O0CXRseWDtpsMjZJPyC3Yw9o6Bysoob92Hqyte6GvuOSTJwscrz8p7rsDgXwdSngrl3BXL3-RbAvZsjQuB-aU5HHwoZzo69NkFBEqJ2UMy1g5FU"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-md md:p-lg overflow-y-auto w-full">
+<div class="max-w-7xl mx-auto space-y-lg">
+<!-- Header -->
+<div>
+<h2 class="text-headline-lg font-headline-lg md:text-headline-lg text-headline-lg-mobile font-headline-lg-mobile font-semibold text-on-surface mb-xs">Persetujuan Cuti</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Tinjau dan kelola permintaan cuti dari tim Anda.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- Left Column: Pending Requests (Spans 2 columns on lg) -->
+<div class="lg:col-span-2 space-y-md">
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(74,69,62,0.05)] border border-[#E5DBC1] overflow-hidden">
+<div class="p-md border-b border-[#E5DBC1] flex justify-between items-center bg-surface-container-low/30">
+<h3 class="text-headline-md font-headline-md text-on-surface">Permintaan Menunggu (3)</h3>
+<button class="text-secondary text-label-md font-label-md hover:underline">Lihat Semua</button>
+</div>
+<div class="divide-y divide-[#E5DBC1]">
+<!-- Request Item 1 -->
+<div class="p-md flex flex-col sm:flex-row gap-md sm:items-start relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-fixed-dim"></div>
+<img alt="Budi Santoso" class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="A small circular profile picture of an employee, a young man smiling lightly, wearing a casual polo shirt. The lighting is bright and clean, fitting a modern HR dashboard aesthetic. Background is a neutral soft cream." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCt7vYaozUpHt3fbDvCU86lk8_PZAqfhyerZNbA4br3ruqTxCVjWseF0ipMSNco1Rb5HraywoYVFlTqyxyC8B4Bmli0dfB3Bpd5qH9weuvrLdQmGjDmMF3QAqrc40ZGn2k413WMnkspe2ilMRVlxkkSiElluVKqatDl2Wq5yymNz8N5niYlMF9Y9z3f_1SjUwsi1OP2eTatWvZ1vyo67AdgS0uel10X5kph_dMtEEdToaficV_LOh-t"/>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-body-lg font-body-lg font-medium text-on-surface">Budi Santoso</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Software Engineer</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-label-sm font-label-sm">
+                                                Menunggu
+                                            </span>
+</div>
+<div class="flex flex-wrap gap-x-md gap-y-xs mt-sm">
+<div class="flex items-center gap-xs text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_month">calendar_month</span>
+                                                12 Okt - 14 Okt (3 Hari)
+                                            </div>
+<div class="flex items-center gap-xs text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="category">category</span>
+                                                Cuti Tahunan
+                                            </div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface mt-sm bg-surface-container-low p-sm rounded-lg">
+                                            "Acara keluarga di luar kota."
+                                        </p>
+<div class="flex gap-sm mt-md pt-sm">
+<button class="flex-1 bg-primary text-on-primary py-2 px-4 rounded-lg font-label-md text-label-md hover:bg-primary-container hover:shadow-md transition-all">Setuju</button>
+<button class="flex-1 border border-secondary text-secondary py-2 px-4 rounded-lg font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all">Tolak</button>
+</div>
+</div>
+</div>
+<!-- Request Item 2 -->
+<div class="p-md flex flex-col sm:flex-row gap-md sm:items-start relative">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-fixed-dim"></div>
+<img alt="Siti Aminah" class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="A small circular profile picture of an employee, a professional woman with glasses, looking directly at the camera. The setting is bright and professional with a soft warm undertone, consistent with a corporate UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlhW9E19IvBLTMJ2Ow2FZjpVtWKpajlllE6uDG9K4tyVD0n97cO26QVAwg4o24H281SvSyPWG1XVI_hpVV8RWf-QnUPh1krkmBkZi3ZdLzF9JCweY0h9gM7utg9kpY_pEcAHT4LlRhwReOHT6xm3YEDhiXAmAinGxPOEW4iQ9SueTlkt9QXdwtXrz08fqQxFbm6ZFnAxz8ujkhwvFws4ZJIGXT5miEoixI1B_i8EYpOt5V3SdI58ba"/>
+<div class="flex-1 space-y-xs">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-body-lg font-body-lg font-medium text-on-surface">Siti Aminah</h4>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Product Designer</p>
+</div>
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-label-sm font-label-sm">
+                                                Menunggu
+                                            </span>
+</div>
+<div class="flex flex-wrap gap-x-md gap-y-xs mt-sm">
+<div class="flex items-center gap-xs text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_month">calendar_month</span>
+                                                20 Okt (1 Hari)
+                                            </div>
+<div class="flex items-center gap-xs text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]" data-icon="sick">sick</span>
+                                                Cuti Sakit
+                                            </div>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface mt-sm bg-surface-container-low p-sm rounded-lg">
+                                            "Kurang enak badan, butuh istirahat."
+                                        </p>
+<!-- Note input for rejection -->
+<div class="mt-sm hidden">
+<label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs">Alasan Penolakan</label>
+<input class="w-full p-2 border border-[#D1C7AF] rounded bg-white focus:border-secondary focus:ring-1 focus:ring-secondary text-body-sm" placeholder="Tulis catatan..." type="text"/>
+</div>
+<div class="flex gap-sm mt-md pt-sm">
+<button class="flex-1 bg-primary text-on-primary py-2 px-4 rounded-lg font-label-md text-label-md hover:bg-primary-container hover:shadow-md transition-all">Setuju</button>
+<button class="flex-1 border border-secondary text-secondary py-2 px-4 rounded-lg font-label-md text-label-md hover:bg-secondary-container hover:text-on-secondary-container transition-all">Tolak</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Calendar & Quota -->
+<div class="space-y-md">
+<!-- Team Calendar Widget -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(74,69,62,0.05)] border border-[#E5DBC1] p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface">Kalender Tim</h3>
+<button class="text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span></button>
+</div>
+<!-- Simplified Calendar View -->
+<div class="space-y-sm">
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant bg-surface-container-low px-sm py-xs rounded">
+<span>Okt 2023</span>
+<div class="flex gap-2">
+<button><span class="material-symbols-outlined text-[16px]" data-icon="chevron_left">chevron_left</span></button>
+<button><span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<!-- Mock overlap warning -->
+<div class="bg-error-container text-on-error-container p-sm rounded-lg text-body-sm font-body-sm flex items-start gap-sm">
+<span class="material-symbols-outlined text-[18px] shrink-0" data-icon="warning">warning</span>
+<p>Ada tumpang tindih cuti pada <strong>12-14 Okt</strong> antara Budi S. dan Andi W.</p>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-label-sm font-label-sm text-on-surface-variant mt-sm">
+<div>S</div><div>S</div><div>R</div><div>K</div><div>J</div><div>S</div><div>M</div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-body-sm font-body-sm mt-xs">
+<!-- Empty slots -->
+<div class="p-1 text-surface-dim">1</div><div class="p-1 text-surface-dim">2</div><div class="p-1 text-surface-dim">3</div><div class="p-1 text-surface-dim">4</div><div class="p-1 text-surface-dim">5</div><div class="p-1 text-surface-dim">6</div><div class="p-1 text-surface-dim">7</div>
+<div class="p-1">8</div><div class="p-1">9</div><div class="p-1">10</div><div class="p-1">11</div>
+<!-- Highlighted overlap -->
+<div class="p-1 bg-error-container text-on-error-container rounded font-bold">12</div>
+<div class="p-1 bg-error-container text-on-error-container rounded font-bold">13</div>
+<div class="p-1 bg-error-container text-on-error-container rounded font-bold">14</div>
+<div class="p-1">15</div><div class="p-1">16</div><div class="p-1">17</div><div class="p-1">18</div><div class="p-1">19</div>
+<!-- Another leave -->
+<div class="p-1 bg-secondary-container text-on-secondary-container rounded">20</div>
+<div class="p-1 text-surface-dim">21</div>
+</div>
+</div>
+</div>
+<!-- Team Quota Overview -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(74,69,62,0.05)] border border-[#E5DBC1] p-md">
+<h3 class="text-body-lg font-body-lg font-semibold text-on-surface mb-md">Sisa Kuota Tim</h3>
+<div class="space-y-sm">
+<div class="flex justify-between items-center text-body-sm font-body-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm">BS</div>
+<span>Budi Santoso</span>
+</div>
+<span class="font-medium">10 Hari</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm mt-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-label-sm">SA</div>
+<span>Siti Aminah</span>
+</div>
+<span class="font-medium text-error">2 Hari</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 20%"></div>
+</div>
+<div class="flex justify-between items-center text-body-sm font-body-sm mt-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold text-label-sm">AW</div>
+<span>Andi Wijaya</span>
+</div>
+<span class="font-medium">5 Hari</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<button class="w-full mt-md py-2 border border-outline-variant text-on-surface-variant rounded-lg text-label-md font-label-md hover:bg-surface-container-low transition-colors">
+                                Lihat Laporan Penuh
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

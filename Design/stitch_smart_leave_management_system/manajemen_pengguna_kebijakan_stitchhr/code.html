@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StitchHR - Manajemen Pengguna &amp; Kebijakan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fff8f3",
+                        "surface-container-low": "#fbf2e8",
+                        "secondary-fixed": "#9eefff",
+                        "inverse-surface": "#343029",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#006572",
+                        "on-tertiary-fixed-variant": "#6c3a00",
+                        "on-primary-container": "#fffdff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#8c4d00",
+                        "inverse-on-surface": "#f8efe5",
+                        "surface-variant": "#eae1d7",
+                        "secondary-fixed-dim": "#4ad8ee",
+                        "primary-fixed": "#ffdad4",
+                        "on-tertiary-fixed": "#2e1500",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#e1d9cf",
+                        "on-secondary-fixed": "#001f24",
+                        "tertiary-container": "#af6200",
+                        "background": "#fff8f3",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "secondary": "#006875",
+                        "on-tertiary-container": "#fffdff",
+                        "tertiary-fixed-dim": "#ffb778",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#f0e7dd",
+                        "outline": "#916f69",
+                        "on-secondary-fixed-variant": "#004e59",
+                        "outline-variant": "#e6bdb6",
+                        "tertiary-fixed": "#ffdcc1",
+                        "inverse-primary": "#ffb4a7",
+                        "primary": "#ba1002",
+                        "on-primary-fixed": "#400100",
+                        "primary-container": "#df301c",
+                        "on-primary-fixed-variant": "#920800",
+                        "primary-fixed-dim": "#ffb4a7",
+                        "surface-container-highest": "#eae1d7",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#5ce6fd",
+                        "surface-tint": "#bd1304",
+                        "on-surface": "#1f1b15",
+                        "surface-container": "#f6ece3",
+                        "surface-bright": "#fff8f3",
+                        "on-surface-variant": "#5c403b",
+                        "on-background": "#1f1b15"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "margin": "32px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "14px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #fff8f3; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Scrollbar for tables */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #eae1d7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased flex">
+<!-- SideNavBar -->
+<nav class="h-screen w-64 fixed left-0 top-0 bg-surface dark:bg-inverse-surface bg-surface-container-low dark:bg-surface-container-highest shadow-sm z-50 flex flex-col hidden md:flex">
+<div class="flex flex-col h-full p-md space-y-base">
+<!-- Header -->
+<div class="flex items-center gap-md mb-lg">
+<img alt="User profile picture" class="w-12 h-12 rounded-full object-cover border-2 border-primary-container" data-alt="A small, professional circular avatar showing an administrator in a corporate setting. The image should be bright, using a clean modern style with soft cream and red accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0WEGpB3_Ja5B3F5vWb_E6skpxq_Zd_QkOeSU4ZifuO1ecJ8ai_oNjiO1rcjkgaL3bxtL-0uogXDgG-cRBKcDLmG8ItMtTKaC9Q_DuQNSvDaORwSwHFGBpq6ZcP0D53ax5tklJK0Q82cNIdNLOYXcGXWMvql1eJfxjns5u6e5A10pgMwF2Ux_KfT70dcapTxPM2VpHpYy3ygGXMOvIVmtRHmQPHDQ7UjuG-AJ2lmDZvtecYPmveh-K"/>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">StitchHR</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant">Leave Management</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="bg-primary hover:bg-primary-container text-on-primary text-label-md font-label-md py-sm px-md rounded-lg flex items-center justify-center gap-sm transition-colors duration-200 mb-md shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                Request Leave
+            </button>
+<!-- Tabs -->
+<div class="space-y-sm flex-1">
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-label-md font-label-md">Team Overview</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="text-label-md font-label-md">Leave Requests</span>
+</a>
+<a class="flex items-center gap-md bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg px-md py-sm font-bold scale-[0.98] transition-all duration-150" href="#">
+<span class="material-symbols-outlined fill">manage_accounts</span>
+<span class="text-label-md font-label-md">User Management</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Policy Settings</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant dark:text-surface-variant px-md py-sm hover:text-on-surface dark:hover:text-inverse-on-surface hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface docked full-width top-0 sticky z-40 border-b border-outline-variant dark:border-outline flex justify-between items-center h-16 px-lg w-full">
+<!-- Left Side / Search -->
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary md:hidden">StitchHR</span>
+<div class="relative hidden sm:block w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-sm py-sm bg-surface-container-low border border-outline-variant rounded-full text-body-sm font-body-sm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary text-on-surface" placeholder="Cari karyawan..." type="text"/>
+</div>
+</div>
+<!-- Right Side / Actions -->
+<div class="flex items-center gap-md">
+<button class="flex items-center gap-sm text-secondary border border-secondary rounded-full px-sm py-xs text-label-sm font-label-sm hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Admin View</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<img alt="Administrator Avatar" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A small circular avatar showing an administrator profile image. Clean corporate style, well lit, neutral cream background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL0BetZSSszdGzg9gH-yaKMxvlH5OCzfyyyJaiqN3IynFmWeD1u6BbZcb8_sbiXDXrlxj4IgueRKAAI6QBUhwN-UefPqFHnd80C2bwTLPLaZVJuhYspRV8oWqfRcHFJkENiYJnMK1qgLB_rqqKPqj_hYHTSI9hC8kPLb7VQnsF6CqsicZ2W6EjoF2Rg4hXRhSyVnJPIUjzIFeWNBo7WAz5LWMSPCZz1nls5icjsgaYjDldY6VYGVyw"/>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-md md:p-lg overflow-y-auto">
+<!-- Header Section -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between mb-lg gap-md">
+<div>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface mb-xs">Manajemen Pengguna &amp; Kebijakan</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">Kelola direktori karyawan, kebijakan cuti, dan hari libur perusahaan.</p>
+</div>
+<div class="flex gap-sm">
+<button class="bg-surface border border-outline-variant hover:bg-surface-variant text-on-surface text-label-md font-label-md py-sm px-md rounded-lg flex items-center justify-center gap-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined">download</span>
+                        Ekspor Laporan
+                    </button>
+<button class="bg-primary hover:bg-primary-container text-on-primary text-label-md font-label-md py-sm px-md rounded-lg flex items-center justify-center gap-sm transition-colors shadow-sm">
+<span class="material-symbols-outlined">person_add</span>
+                        Tambah Karyawan
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- Main Column (Employee Directory) -->
+<div class="lg:col-span-2 space-y-md">
+<!-- Directory Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(74,69,62,0.05)] border border-[#E5DBC1] p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="text-headline-md font-headline-md text-on-surface">Direktori Karyawan</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 transform -translate-y-1/2 text-on-surface-variant text-[18px]">filter_list</span>
+<select class="pl-lg pr-md py-xs bg-surface border border-outline-variant rounded-lg text-body-sm font-body-sm text-on-surface-variant focus:outline-none focus:border-secondary">
+<option>Semua Departemen</option>
+<option>Engineering</option>
+<option>HR</option>
+<option>Design</option>
+</select>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary/5 text-label-md font-label-md text-on-surface-variant border-b border-[#E5DBC1]">
+<th class="py-sm px-sm font-semibold">Nama &amp; Posisi</th>
+<th class="py-sm px-sm font-semibold">Departemen</th>
+<th class="py-sm px-sm font-semibold">Status</th>
+<th class="py-sm px-sm font-semibold text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="text-body-sm font-body-sm">
+<!-- Row 1 -->
+<tr class="border-b border-[#E5DBC1] hover:bg-surface-variant transition-colors group">
+<td class="py-sm px-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold">AB</div>
+<div>
+<div class="font-medium text-on-surface">Budi Santoso</div>
+<div class="text-on-surface-variant text-xs">Senior Engineer</div>
+</div>
+</div>
+</td>
+<td class="py-sm px-sm text-on-surface">Engineering</td>
+<td class="py-sm px-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-green-100 text-green-800 text-[10px] font-bold">
+                                                Aktif
+                                            </span>
+</td>
+<td class="py-sm px-sm text-right">
+<div class="flex justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary p-1"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-on-surface-variant hover:text-primary p-1"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-[#E5DBC1] hover:bg-surface-variant transition-colors group">
+<td class="py-sm px-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center font-bold">SR</div>
+<div>
+<div class="font-medium text-on-surface">Siti Rahmawati</div>
+<div class="text-on-surface-variant text-xs">HR Manager</div>
+</div>
+</div>
+</td>
+<td class="py-sm px-sm text-on-surface">Human Resources</td>
+<td class="py-sm px-sm">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-green-100 text-green-800 text-[10px] font-bold">
+                                                Aktif
+                                            </span>
+</td>
+<td class="py-sm px-sm text-right">
+<div class="flex justify-end gap-xs opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-on-surface-variant hover:text-secondary p-1"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-on-surface-variant hover:text-primary p-1"><span class="material-symbols-outlined text-[18px]">person_off</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-md text-center">
+<button class="text-secondary text-label-md font-label-md hover:underline">Lihat Semua Karyawan</button>
+</div>
+</div>
+</div>
+<!-- Right Column (Settings & Calendars) -->
+<div class="space-y-md">
+<!-- Policy Settings Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(74,69,62,0.05)] border border-[#E5DBC1] p-md">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary">policy</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">Kebijakan Cuti</h3>
+</div>
+<div class="space-y-sm">
+<div class="p-sm border border-outline-variant rounded-lg bg-surface flex justify-between items-center">
+<div>
+<div class="text-label-md font-label-md text-on-surface">Cuti Tahunan</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">12 Hari / Tahun</div>
+</div>
+<button class="text-secondary hover:bg-secondary-container p-1 rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</div>
+<div class="p-sm border border-outline-variant rounded-lg bg-surface flex justify-between items-center">
+<div>
+<div class="text-label-md font-label-md text-on-surface">Sakit (Tanpa Surat)</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">2 Hari / Bulan</div>
+</div>
+<button class="text-secondary hover:bg-secondary-container p-1 rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</div>
+<div class="p-sm border border-outline-variant rounded-lg bg-surface flex justify-between items-center">
+<div>
+<div class="text-label-md font-label-md text-on-surface">Aturan Carry-Forward</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant">Maks 3 Hari</div>
+</div>
+<button class="text-secondary hover:bg-secondary-container p-1 rounded"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</div>
+</div>
+<button class="w-full mt-md py-sm border border-secondary text-secondary rounded-lg text-label-md font-label-md hover:bg-secondary-container transition-colors flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">add</span> Tambah Tipe Cuti
+                        </button>
+</div>
+<!-- Holiday Calendar Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_4px_12px_rgba(74,69,62,0.05)] border border-[#E5DBC1] p-md relative overflow-hidden">
+<!-- Decorative bg -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed rounded-full blur-3xl opacity-30 -mr-10 -mt-10 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-sm relative z-10">
+<h3 class="text-headline-md font-headline-md text-on-surface">Kalender Libur</h3>
+<button class="text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined">add_circle</span></button>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-md relative z-10">Hari Libur Nasional 2024</p>
+<div class="space-y-xs relative z-10">
+<div class="flex justify-between items-center py-xs border-b border-outline-variant/50">
+<span class="text-body-sm font-body-sm text-on-surface">1 Jan</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Tahun Baru</span>
+</div>
+<div class="flex justify-between items-center py-xs border-b border-outline-variant/50">
+<span class="text-body-sm font-body-sm text-on-surface">8 Feb</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Isra Mi'raj</span>
+</div>
+<div class="flex justify-between items-center py-xs">
+<span class="text-body-sm font-body-sm text-on-surface">10 Feb</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Imlek</span>
+</div>
+</div>
+<div class="mt-sm text-center relative z-10">
+<a class="text-label-sm font-label-sm text-secondary hover:underline" href="#">Kelola Kalender Penuh</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
